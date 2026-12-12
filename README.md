@@ -68,11 +68,21 @@ npx skills add https://github.com/2892862085/hnvc-thesis-skill -g -a '*' --copy
 
 > 国内网络优先用 Gitee 镜像：
 > ```powershell
-> irm https://gitee.com/xiaocai/hnvc-thesis-skill/raw/main/install.ps1 | iex
+> irm https://gitee.com/small-dish-521/hnvc-thesis-skill/raw/main/install.ps1 | iex
 > ```
 > ```bash
-> curl -fsSL https://gitee.com/xiaocai/hnvc-thesis-skill/raw/main/install.sh | bash
+> curl -fsSL https://gitee.com/small-dish-521/hnvc-thesis-skill/raw/main/install.sh | bash
 > ```
+>
+> ⚠️ Gitee 的 raw 地址会 **302 跳到 `raw.giteeusercontent.com`**（带签名参数）。
+> `curl -fsSL` 自带 `-L` 会自动跟随，没问题；但 **PowerShell 的 `irm` 默认不跟随重定向**，
+> 直接 `irm ... | iex` 会拿到重定向页而不是脚本。两种解法任选：
+> ```powershell
+> irm -UseBasicParsing https://gitee.com/small-dish-521/hnvc-thesis-skill/raw/main/install.ps1 | iex
+> # 或显式跟随
+> (irm -MaximumRedirection 5 https://gitee.com/small-dish-521/hnvc-thesis-skill/raw/main/install.ps1) | iex
+> ```
+> 不确定就直接用 GitHub 那两条命令，最省心。
 
 ### 手动 / 离线
 
@@ -148,7 +158,7 @@ MIT。见 [LICENSE](LICENSE)。
 | 平台 | 地址 |
 | --- | --- |
 | GitHub | https://github.com/2892862085/hnvc-thesis-skill |
-| Gitee | https://gitee.com/xiaocai/hnvc-thesis-skill |
+| Gitee | https://gitee.com/small-dish-521/hnvc-thesis-skill |
 
 ## 致谢
 

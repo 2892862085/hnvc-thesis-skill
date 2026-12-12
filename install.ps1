@@ -5,7 +5,7 @@
 #   irm https://raw.githubusercontent.com/2892862085/hnvc-thesis-skill/main/install.ps1 | iex
 #
 # 国内网络可换 Gitee 源：
-#   irm https://gitee.com/xiaocai/hnvc-thesis-skill/raw/main/install.ps1 | iex
+#   irm https://gitee.com/small-dish-521/hnvc-thesis-skill/raw/main/install.ps1 | iex
 #
 # 可选参数（本地执行时）：
 #   .\install.ps1 -Agent all              装到全部检测到的宿主

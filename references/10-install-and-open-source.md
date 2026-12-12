@@ -124,17 +124,30 @@ npx skills add https://github.com/<owner>/<repo> -g -a '*' --copy
 | 平台 | 地址 |
 | --- | --- |
 | GitHub | https://github.com/2892862085/hnvc-thesis-skill （已推送，公开） |
-| Gitee | https://gitee.com/xiaocai/hnvc-thesis-skill （**待推送**，需令牌，见 `references/11-gitee-push-checklist.md`） |
+| Gitee | https://gitee.com/small-dish-521/hnvc-thesis-skill （**已推送**，公开仓库，账号 `small-dish-521`） |
 
 一键推送：
 
 ```bash
 python scripts/publish.py init                                   # 初始化 + 首次提交
 python scripts/publish.py push --github                          # 推 GitHub
-python scripts/publish.py push --gitee --owner xiaocai --repo hnvc-thesis-skill
+python scripts/publish.py push --gitee --repo hnvc-thesis-skill  # 推 Gitee（给令牌则自动建仓）
 python scripts/publish.py push --github --gitee                  # 两端一起推
 python scripts/publish.py status                                # 看状态
 ```
+
+**Gitee 带令牌全自动（建仓 + 推送 + 转公开，一条命令）**：
+
+```bash
+export GITEE_TOKEN="<你的私人令牌>"
+python scripts/publish.py push --gitee --repo hnvc-thesis-skill
+```
+
+脚本会：调 API 查令牌所属账号 → 仓库不存在就建（`auto_init=false`）→ 用临时 URL 推送
+（**令牌不落进 `.git/config`**）→ 推送成功后把仓库改为公开。
+空仓库不允许直接设公开，所以「先推后改」这个顺序是必须的。
+
+细节与坑位见 `references/11-gitee-push-checklist.md`。
 
 ### 仓库应该长什么样
 
