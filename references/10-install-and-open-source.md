@@ -119,6 +119,23 @@ npx skills add https://github.com/<owner>/<repo> -g -a '*' --copy
 
 ## 三、开源发布（GitHub / Gitee）
 
+已发布地址：
+
+| 平台 | 地址 |
+| --- | --- |
+| GitHub | https://github.com/2892862085/hnvc-thesis-skill （已推送，公开） |
+| Gitee | https://gitee.com/xiaocai/hnvc-thesis-skill （**待推送**，需令牌，见 `references/11-gitee-push-checklist.md`） |
+
+一键推送：
+
+```bash
+python scripts/publish.py init                                   # 初始化 + 首次提交
+python scripts/publish.py push --github                          # 推 GitHub
+python scripts/publish.py push --gitee --owner xiaocai --repo hnvc-thesis-skill
+python scripts/publish.py push --github --gitee                  # 两端一起推
+python scripts/publish.py status                                # 看状态
+```
+
 ### 仓库应该长什么样
 
 ```
@@ -179,27 +196,13 @@ ssh -T git@github.com        # 验证
 
 ### 推到 Gitee —— 需要准备什么
 
-Gitee 侧要准备的东西和 GitHub 不同，缺一不可：
-
-1. **Gitee 账号**（本机已有：`xiaocai`），且**完成实名认证**——Gitee 未实名账号无法创建公开仓库、无法推送。
-2. **仓库地址**：先在 Gitee 网页创建仓库（建议**公开**、**不要**勾选「使用 Readme 初始化」以免推送冲突），拿到 `https://gitee.com/<用户名>/<仓库名>`。
-3. **推送凭据（二选一）**：
-   - **个人访问令牌（推荐）**：Gitee → 设置 → 私人令牌 → 生成新令牌，勾选 `projects` 权限，设有效期后复制。推送时用户名填 Gitee 用户名，密码位置填**令牌**（不是登录密码）。
-     ```
-     https://<Gitee用户名>@gitee.com/<用户名>/<仓库名>.git
-     ```
-   - **SSH 密钥**：Gitee → 设置 → SSH 公钥，把 `~/.ssh/id_ed25519.pub` 贴上去，然后用 `git@gitee.com:<用户名>/<仓库名>.git`。
-4. **git 身份**（本机尚未配置，必须先设）：
-   ```bash
-   git config --global user.name "xiaocai"
-   git config --global user.email "<你的邮箱>"
-   ```
-5. **首次推送**：
-   ```bash
-   git remote add gitee https://gitee.com/<用户名>/<仓库名>.git
-   git push -u gitee main
-   ```
-   若提示输入凭据：用户名填 Gitee 用户名，密码填**私人令牌**。
+> 完整清单见 `references/11-gitee-push-checklist.md`。三件必须先做的事：
+>
+> 1. **实名认证**（Gitee 硬性要求，未认证不能建公开仓库、不能推送）
+> 2. **个人访问令牌**：设置 → 私人令牌 → 勾选 **`projects`** 权限（不勾会 403）
+> 3. **git 身份**：`git config --global user.name` / `user.email`
+>
+> 推送时：用户名填 Gitee 用户名，**密码位置填令牌**（不是登录密码）。
 
 Gitee 常见卡点：
 

@@ -2,7 +2,10 @@
 # install.ps1 —— 知课毕设 skill 一键安装器（Windows / PowerShell）
 #
 # 一句话安装：
-#   irm https://raw.githubusercontent.com/xiaocai/hnvc-thesis-skill/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/2892862085/hnvc-thesis-skill/main/install.ps1 | iex
+#
+# 国内网络可换 Gitee 源：
+#   irm https://gitee.com/xiaocai/hnvc-thesis-skill/raw/main/install.ps1 | iex
 #
 # 可选参数（本地执行时）：
 #   .\install.ps1 -Agent all              装到全部检测到的宿主
@@ -16,7 +19,7 @@ param(
   [switch]$WithMcp,
   [switch]$Uninstall,
   [switch]$DryRun,
-  [string]$Repo = "https://github.com/xiaocai/hnvc-thesis-skill"
+  [string]$Repo = "https://github.com/2892862085/hnvc-thesis-skill"
 )
 
 $ErrorActionPreference = "Stop"

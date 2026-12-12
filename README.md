@@ -51,20 +51,28 @@ python scripts/preflight.py
 ### 一句话（Windows / PowerShell）
 
 ```powershell
-irm https://raw.githubusercontent.com/xiaocai/hnvc-thesis-skill/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/2892862085/hnvc-thesis-skill/main/install.ps1 | iex
 ```
 
 ### 一句话（macOS / Linux）
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/xiaocai/hnvc-thesis-skill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/2892862085/hnvc-thesis-skill/main/install.sh | bash
 ```
 
 ### 一句话（任一支持 `npx skills` 的宿主）
 
 ```bash
-npx skills add https://github.com/xiaocai/hnvc-thesis-skill -g -a '*' --copy
+npx skills add https://github.com/2892862085/hnvc-thesis-skill -g -a '*' --copy
 ```
+
+> 国内网络优先用 Gitee 镜像：
+> ```powershell
+> irm https://gitee.com/xiaocai/hnvc-thesis-skill/raw/main/install.ps1 | iex
+> ```
+> ```bash
+> curl -fsSL https://gitee.com/xiaocai/hnvc-thesis-skill/raw/main/install.sh | bash
+> ```
 
 ### 手动 / 离线
 
@@ -134,3 +142,20 @@ assets/
 MIT。见 [LICENSE](LICENSE)。
 
 内容由 AI 生成仅作参考，正式提交前请自行核对格式与内容。
+
+## 发布
+
+| 平台 | 地址 |
+| --- | --- |
+| GitHub | https://github.com/2892862085/hnvc-thesis-skill |
+| Gitee | https://gitee.com/xiaocai/hnvc-thesis-skill |
+
+## 致谢
+
+去 AI 味规则参考了这些开源项目：
+
+- [`op7418/Humanizer-zh`](https://github.com/op7418/Humanizer-zh) —— 31 类中文 AI 写作痕迹清单
+- [`LifelongLazyLearner/qu-ai-wei`](https://github.com/LifelongLazyLearner/qu-ai-wei) —— 去 AI 味重写流程
+- [`blader/humanizer`](https://github.com/blader/humanizer)、[`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop)
+
+StarUML 语义模型 + 单色高分辨率渲染的双段管线，参考了湖南工程职业技术学院公开的毕业设计文档排版惯例。

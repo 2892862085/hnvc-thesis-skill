@@ -116,10 +116,13 @@ agent_created: true
 | `references/06-troubleshooting.md` | 按症状索引的排错清单 |
 | `references/09-reference-images-and-selfcheck.md` | 内置 76 张模板参考图用法 + 生成图强制自比对 |
 | `references/10-install-and-open-source.md` | 前置体检、平台适配表、一句话安装、GitHub/Gitee 开源发布 |
+| `references/11-gitee-push-checklist.md` | Gitee 推送所需凭据清单与常见卡点 |
 | `assets/模板/` | 内置的两份 docx 模板（任务书 + 说明书），直接可用 |
 | `assets/模板参考图/` | 从模板抽取的全部 76 张图片，按图注编号命名，只读 |
 | `scripts/preflight.py` | 环境体检：依赖 / StarUML / Node / MCP 配置 / API 端口 |
 | `scripts/install.py` | 多平台一键安装器（含 --with-mcp 写入 MCP 配置） |
+| `scripts/publish.py` | 开源发布：初始化仓库 / 提交 / 推 GitHub 与 Gitee |
 | `scripts/compare_figure.py` | 单色性/直线/闭合椭圆/并排对照的自比对脚本 |
 | `scripts/build_all.py` / `scripts/build_docx.py` | 一键渲染与装配 |
 | `scripts/renderers/` | v2 渲染器与 docx 操作脚本 |
+| `install.ps1` / `install.sh` | Windows / macOS+Linux 的一键安装入口脚本 |
